@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  
+  /* Cores personalizadas do EDUCA$H */
+  --educash-green-dark: #00653A;
+  --educash-green-light: #209058;
+  --educash-yellow: #FEE15F;
+  --educash-gray: #E5E5E5;
+  --educash-success: #4CAF50;
+  --educash-warning: #FFC107;
+  --educash-danger: #F44336;
+  --educash-info: #2196F3;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+/* Classes utilitárias personalizadas do EDUCA$H */
+.bg-educash-gradient {
+  background: linear-gradient(135deg, var(--educash-green-dark) 0%, var(--educash-green-light) 100%);
+}
+
+.bg-educash-gradient-reverse {
+  background: linear-gradient(135deg, var(--educash-green-light) 0%, var(--educash-green-dark) 100%);
+}
+
+.text-educash-yellow {
+  color: var(--educash-yellow);
+}
+
+.text-educash-gray {
+  color: var(--educash-gray);
+}
+
+.bg-educash-success {
+  background-color: var(--educash-success);
+}
+
+.bg-educash-warning {
+  background-color: var(--educash-warning);
+}
+
+.bg-educash-danger {
+  background-color: var(--educash-danger);
+}
+
+.bg-educash-info {
+  background-color: var(--educash-info);
+}
+
+.border-educash-yellow {
+  border-color: var(--educash-yellow);
+}
+
+/* Modo Dark Global - Aplicação Completa */
+body.dark-mode {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+.dark-mode {
+  --educash-green-dark: #065f46;
+  --educash-green-light: #10b981;
+  --educash-yellow: #fbbf24;
+  --educash-gray: #e2e8f0;
+  --educash-success: #10b981;
+  --educash-warning: #f59e0b;
+  --educash-danger: #ef4444;
+  --educash-info: #3b82f6;
+  
+  /* Backgrounds para modo dark */
+  --dark-bg-primary: #0f172a;
+  --dark-bg-secondary: #1e293b;
+  --dark-bg-tertiary: #334155;
+  --dark-bg-card: rgba(30, 41, 59, 0.8);
+  --dark-bg-glass: rgba(15, 23, 42, 0.6);
+  
+  /* Textos para modo dark */
+  --dark-text-primary: #f1f5f9;
+  --dark-text-secondary: #cbd5e1;
+  --dark-text-muted: #94a3b8;
+  
+  /* Bordas para modo dark */
+  --dark-border-primary: #334155;
+  --dark-border-secondary: #475569;
+}
+
+/* Transições suaves para modo dark */
+* {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Cards e containers no modo dark */
+.dark-mode .bg-white {
+  background: var(--dark-bg-card) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--dark-border-primary);
+}
+
+.dark-mode .bg-gray-50 {
+  background: var(--dark-bg-secondary) !important;
+}
+
+.dark-mode .bg-gray-100 {
+  background: var(--dark-bg-tertiary) !important;
+}
+
+/* Textos no modo dark */
+.dark-mode .text-gray-900 {
+  color: var(--dark-text-primary) !important;
+}
+
+.dark-mode .text-gray-800 {
+  color: var(--dark-text-primary) !important;
+}
+
+.dark-mode .text-gray-700 {
+  color: var(--dark-text-secondary) !important;
+}
+
+.dark-mode .text-gray-600 {
+  color: var(--dark-text-secondary) !important;
+}
+
+.dark-mode .text-gray-500 {
+  color: var(--dark-text-muted) !important;
+}
+
+.dark-mode .text-black {
+  color: var(--dark-text-primary) !important;
+}
+
+/* Bordas no modo dark */
+.dark-mode .border-gray-200 {
+  border-color: var(--dark-border-primary) !important;
+}
+
+.dark-mode .border-gray-300 {
+  border-color: var(--dark-border-secondary) !important;
+}
+
+.dark-mode .border-white {
+  border-color: var(--dark-border-primary) !important;
+}
+
+/* Sombras no modo dark */
+.dark-mode .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark-mode .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark-mode .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Inputs e formulários no modo dark */
+.dark-mode input {
+  background: var(--dark-bg-secondary) !important;
+  color: var(--dark-text-primary) !important;
+  border-color: var(--dark-border-primary) !important;
+}
+
+.dark-mode input:focus {
+  border-color: var(--educash-info) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.dark-mode select {
+  background: var(--dark-bg-secondary) !important;
+  color: var(--dark-text-primary) !important;
+  border-color: var(--dark-border-primary) !important;
+}
+
+/* Botões no modo dark */
+.dark-mode button:not(.bg-green-600):not(.bg-blue-600):not(.bg-purple-600):not(.bg-yellow-500) {
+  background: var(--dark-bg-tertiary) !important;
+  color: var(--dark-text-primary) !important;
+  border-color: var(--dark-border-primary) !important;
+}
+
+.dark-mode button:hover:not(.bg-green-600):not(.bg-blue-600):not(.bg-purple-600):not(.bg-yellow-500) {
+  background: var(--dark-border-secondary) !important;
+}
+
+/* Cards especiais no modo dark */
+.dark-mode .bg-green-50 {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.dark-mode .bg-red-50 {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.dark-mode .bg-blue-50 {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.dark-mode .bg-purple-50 {
+  background: rgba(147, 51, 234, 0.1) !important;
+  border-color: rgba(147, 51, 234, 0.2) !important;
+}
+
+.dark-mode .bg-yellow-50 {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.dark-mode .bg-orange-50 {
+  background: rgba(249, 115, 22, 0.1) !important;
+  border-color: rgba(249, 115, 22, 0.2) !important;
+}
+
+/* Cores de texto para cards coloridos no modo dark */
+.dark-mode .text-green-700 {
+  color: #4ade80 !important;
+}
+
+.dark-mode .text-green-600 {
+  color: #4ade80 !important;
+}
+
+.dark-mode .text-red-700 {
+  color: #f87171 !important;
+}
+
+.dark-mode .text-red-600 {
+  color: #f87171 !important;
+}
+
+.dark-mode .text-blue-700 {
+  color: #60a5fa !important;
+}
+
+.dark-mode .text-blue-600 {
+  color: #60a5fa !important;
+}
+
+.dark-mode .text-purple-700 {
+  color: #a78bfa !important;
+}
+
+.dark-mode .text-purple-600 {
+  color: #a78bfa !important;
+}
+
+.dark-mode .text-yellow-700 {
+  color: #fbbf24 !important;
+}
+
+.dark-mode .text-yellow-600 {
+  color: #fbbf24 !important;
+}
+
+.dark-mode .text-orange-700 {
+  color: #fb923c !important;
+}
+
+.dark-mode .text-orange-600 {
+  color: #fb923c !important;
+}
+
+/* Scrollbar para modo dark */
+.dark-mode::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark-mode::-webkit-scrollbar-track {
+  background: var(--dark-bg-secondary);
+  border-radius: 10px;
+}
+
+.dark-mode::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--dark-border-primary), var(--dark-border-secondary));
+  border-radius: 10px;
+}
+
+.dark-mode::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--dark-border-secondary), var(--dark-bg-tertiary));
+}
+
+/* Efeitos especiais para glassmorphism no modo dark */
+.dark-mode .backdrop-blur-xl {
+  backdrop-filter: blur(24px) saturate(180%);
+  background: var(--dark-bg-glass) !important;
+}
+
+/* Hover effects aprimorados para modo dark */
+.dark-mode .hover\:shadow-xl:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Animações de entrada para modo dark */
+.dark-mode .animate-slideInUp {
+  animation: slideInUpDark 0.6s ease-out;
+}
+
+@keyframes slideInUpDark {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: brightness(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+}
+

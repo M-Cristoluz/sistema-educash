@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+*.log
+
+# Node
+node_modules/
+dist/
+.next/
+out/
+build/
+.DS_Store
+*.pem
+.env*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Banco de dados
+*.db
